@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Santulan — Balanced Indian Diet Coach</title>
+  <meta name="description" content="Talk about what you eat and get protein-smart suggestions for South & North Indian food." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <span class="logo">🍱</span>
+      <div>
+        <h1>Santulan</h1>
+        <p class="tagline">Your balanced Indian-diet coach · हर थाली में प्रोटीन</p>
+      </div>
+    </div>
+    <button id="settingsBtn" class="ghost-btn" title="Settings">⚙️ Settings</button>
+  </header>
+
+  <main class="layout">
+    <!-- LEFT: goals + today's tracker -->
+    <aside class="sidebar">
+      <section class="card">
+        <h2>Your goals</h2>
+        <form id="goalForm" class="goal-form">
+          <div class="row">
+            <label>Sex
+              <select name="sex">
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+              </select>
+            </label>
+            <label>Age
+              <input type="number" name="age" min="12" max="100" value="28" required />
+            </label>
+          </div>
+          <div class="row">
+            <label>Weight (kg)
+              <input type="number" name="weightKg" min="30" max="200" value="70" required />
+            </label>
+            <label>Height (cm)
+              <input type="number" name="heightCm" min="120" max="220" value="170" required />
+            </label>
+          </div>
+          <label>Activity
+            <select name="activity">
+              <option value="sedentary">Sedentary (desk job)</option>
+              <option value="light">Lightly active</option>
+              <option value="moderate" selected>Moderately active</option>
+              <option value="active">Very active</option>
+            </select>
+          </label>
+          <label>Goal
+            <select name="goal">
+              <option value="lose">Lose fat</option>
+              <option value="maintain" selected>Stay healthy</option>
+              <option value="gain">Build muscle</option>
+            </select>
+          </label>
+          <label>Diet
+            <select name="diet">
+              <option value="veg">Vegetarian</option>
+              <option value="egg">Veg + egg</option>
+              <option value="nonveg" selected>Veg + egg + non-veg</option>
+            </select>
+          </label>
+          <button type="submit" class="primary-btn">Save & calculate</button>
+        </form>
+      </section>
+
+      <section class="card" id="targetsCard" hidden>
+        <h2>Daily targets</h2>
+        <div class="targets-grid" id="targetsGrid"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>Today</h2>
+          <button id="resetDayBtn" class="link-btn">Reset day</button>
+        </div>
+        <div id="progress" class="progress-block">
+          <p class="muted">Nothing logged yet. Tell the coach what you ate →</p>
+        </div>
+        <ul id="foodLog" class="food-log"></ul>
+      </section>
+    </aside>
+
+    <!-- RIGHT: chat -->
+    <section class="chat-panel">
+      <div class="chat-modebar">
+        <span id="modeBadge" class="mode-badge offline">Offline smart chat</span>
+        <span class="mode-hint" id="modeHint">Works free, no API key. Add a Claude key in Settings for richer chat.</span>
+      </div>
+      <div id="messages" class="messages"></div>
+      <form id="chatForm" class="chat-form">
+        <input id="chatInput" type="text" autocomplete="off"
+               placeholder="e.g. had 2 idli with sambar and a filter coffee" />
+        <button type="submit" class="primary-btn">Send</button>
+      </form>
+      <div class="quick-chips" id="quickChips">
+        <button type="button">2 idli with sambar</button>
+        <button type="button">dal rice and a roti for lunch</button>
+        <button type="button">how much protein do I still need?</button>
+        <button type="button">2 eggs and a paneer paratha</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Settings modal -->
+  <div id="settingsModal" class="modal" hidden>
+    <div class="modal-card">
+      <div class="card-head">
+        <h2>Settings</h2>
+        <button id="closeSettings" class="link-btn">Close</button>
+      </div>
+
+      <h3>Conversation mode</h3>
+      <label class="toggle-row">
+        <input type="checkbox" id="aiToggle" />
+        <span>Use Claude AI for richer conversation</span>
+      </label>
+      <p class="muted small">
+        Optional. When on, your messages are sent to Anthropic's Claude API using your own key.
+        When off, everything stays in your browser.
+      </p>
+
+      <div id="aiFields">
+        <label>Claude API key
+          <input type="password" id="apiKey" placeholder="sk-ant-..." autocomplete="off" />
+        </label>
+        <label>Model
+          <select id="modelSelect">
+            <option value="claude-opus-4-8">Claude Opus 4.8 (most capable)</option>
+            <option value="claude-sonnet-4-6">Claude Sonnet 4.6 (balanced)</option>
+            <option value="claude-haiku-4-5">Claude Haiku 4.5 (fast & cheap)</option>
+          </select>
+        </label>
+        <p class="muted small">
+          Your key is stored only in this browser (localStorage) and sent directly to Anthropic.
+          Get a key at <span class="mono">console.anthropic.com</span>.
+        </p>
+      </div>
+
+      <button id="saveSettings" class="primary-btn">Save settings</button>
+    </div>
+  </div>
+
+  <footer class="app-footer">
+    <p>Built for balanced Indian eating · Estimates only, not medical advice.</p>
+  </footer>
+
+  <script src="data/foods.js"></script>
+  <script src="js/nutrition.js"></script>
+  <script src="js/chat.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
